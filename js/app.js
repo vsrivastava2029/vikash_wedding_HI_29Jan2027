@@ -164,7 +164,7 @@
     }
   ];
 
-  let currentLang = "en";
+  let currentLang = "hi";
   let festIndex = 0;
   let storyIndex = 0;
   let scrollRevealed = false;
@@ -955,6 +955,7 @@
 
   function applyLanguage(lang) {
     currentLang = lang;
+    document.documentElement.lang = lang === "hi" ? "hi" : "en";
     const dict = I18N[lang];
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.dataset.i18n;
@@ -1039,7 +1040,7 @@
   async function boot() {
     forceScrollTop();
     populateDecor();
-    applyLanguage("en");
+    applyLanguage("hi");
 
     const preBlurPromise = createPreBlurredPhoto("images/couple_01.jpg").then((uri) => {
       document.getElementById("heroBlurredPhoto").src = uri;
