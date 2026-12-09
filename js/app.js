@@ -35,7 +35,7 @@
       copyAddr: "Copy address",
       closingCelebrate: "We would be honoured by your presence as we celebrate this beautiful beginning.",
       withLove: "With Love & Warm Regards",
-      families: "The Srivastava & Agrawal Families",
+      families: "The Srivastava Family",
       tagline: "ONE BEAUTIFUL BEGINNING, TWO FAMILIES, A LIFETIME OF TOGETHERNESS",
       shareMoments: "Share Your Moments",
       tapCopyTag: "Tap to copy hashtag"
@@ -72,7 +72,7 @@
       copyAddr: "पता कॉपी करें",
       closingCelebrate: "इस सुंदर नई शुरुआत के उत्सव में आपकी गरिमामयी उपस्थिति हमारे लिए सम्मान की बात होगी।",
       withLove: "स्नेह एवं हार्दिक सम्मान सहित",
-      families: "श्रीवास्तव एवं अग्रवाल परिवार",
+      families: "श्रीवास्तव परिवार",
       tagline: "एक सुंदर शुरुआत, दो परिवार, जीवन भर का साथ",
       shareMoments: "अपनी यादें साझा करें",
       tapCopyTag: "टैप कर हैशटैग कॉपी करें"
@@ -109,7 +109,7 @@
       copyAddr: "Copy address",
       closingCelebrate: "Is khoobsurat shuruat ke jashn mein aapki upasthiti hamare liye garv ki baat hogi.",
       withLove: "Pyaar Aur Warm Regards Ke Saath",
-      families: "Srivastava & Agrawal Parivaar",
+      families: "Srivastava Parivaar",
       tagline: "ONE BEAUTIFUL BEGINNING, TWO FAMILIES, A LIFETIME OF TOGETHERNESS",
       shareMoments: "Share Your Moments",
       tapCopyTag: "Tap karke hashtag copy karein"
