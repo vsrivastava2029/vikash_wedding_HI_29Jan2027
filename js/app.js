@@ -8,6 +8,9 @@
       musicOn: "Music On",
       musicOff: "Play Music",
       together: "Together with their families",
+      groomName: "Vikash Srivastava",
+      brideName: "Swatika Agrawal",
+      bookInsideNames: "Vikash & Swatika",
       groomParents: "Son of Sushil Kumar Srivastava & Bala Srivastava",
       brideParents: "Daughter of Sanjay Kumar Agrawal (Giriraj) & Shashi Agrawal",
       inviteLine: "We cordially invite you to share in the joy of our wedding celebration and bless us with your presence.",
@@ -45,6 +48,9 @@
       musicOn: "संगीत चालू",
       musicOff: "संगीत चलाएँ",
       together: "सपरिवार सादर आमंत्रण",
+      groomName: "विकास श्रीवास्तव",
+      brideName: "स्वातिका अग्रवाल",
+      bookInsideNames: "विकास एवं स्वातिका",
       groomParents: "सुपुत्र श्री सुशील कुमार श्रीवास्तव एवं श्रीमती बाला श्रीवास्तव",
       brideParents: "सुपुत्री श्री संजय कुमार अग्रवाल (गिरिराज) एवं श्रीमती शशि अग्रवाल",
       inviteLine: "शुभ विवाह के पावन अवसर पर आपकी स्नेहमयी उपस्थिति प्रार्थनीय है",
@@ -66,7 +72,7 @@
       locWeddingVenue: "विवाह स्थल • बारात व शुभ फेरे",
       locFestiveVenue: "मांगलिक उत्सव स्थल • निवास",
       homeTitle: "निवास — सेनपुरा, पिपलानी कटरा",
-      homeEventsNote: "हल्दी, संगीत व मटरी पूजन",
+      homeEventsNote: "हल्दी, संगीत व मातृका पूजन",
       tapMap: "मैप खोलें ↗",
       getDir: "दिशा-निर्देश",
       copyAddr: "पता कॉपी करें",
@@ -82,6 +88,9 @@
       musicOn: "Music On",
       musicOff: "Play Music",
       together: "Poore Parivaar Ke Saath",
+      groomName: "Vikash Srivastava",
+      brideName: "Swatika Agrawal",
+      bookInsideNames: "Vikash & Swatika",
       groomParents: "Sushil Kumar Srivastava & Bala Srivastava ji ke suputra",
       brideParents: "Sanjay Kumar Agrawal (Giriraj) & Shashi Agrawal ji ki suputri",
       inviteLine: "Dil se aapko Shubh Vivah ka nyota hai",
@@ -149,7 +158,7 @@
     {
       id: "matari",
       icon: "🪔",
-      name: { en: "Matari Pujan", hi: "मटरी पूजन", hinglish: "Matari Pujan" },
+      name: { en: "Matari Pujan", hi: "मातृका पूजन", hinglish: "Matari Pujan" },
       day: { en: "Thursday, 28 Jan 2027", hi: "गुरुवार, 28 जनवरी 2027", hinglish: "Thursday, 28 Jan 2027" },
       time: { en: "Traditional Rituals", hi: "पारंपरिक पूजा", hinglish: "Traditional Rituals" },
       place: "C-7/93 Senpura Piplani Katra, Varanasi"
@@ -638,26 +647,53 @@
   /* =====================================================================
      5. LETTER-BY-LETTER TYPING ON FIRST PAGE
   ===================================================================== */
-  function typeText(el, text, delayStart, stepMs) {
+  let typingTimers = [];
+
+  function clearTypingTimers() {
+    typingTimers.forEach((id) => clearTimeout(id));
+    typingTimers = [];
+  }
+
+  function typeText(el, text, delayStart, stepMs, instant) {
+    el.setAttribute("aria-label", text);
     el.innerHTML = "";
+    const isDevanagari = /[\u0900-\u097F]/.test(text);
+    const tokens = isDevanagari ? text.split(/(\s+)/) : Array.from(text);
+    const tokenStep = isDevanagari ? Math.max(stepMs * 4, 180) : stepMs;
     const spans = [];
-    for (let i = 0; i < text.length; i++) {
+
+    tokens.forEach((tok) => {
+      if (!tok) return;
       const s = document.createElement("span");
-      s.className = "typed-char";
-      s.textContent = text[i] === " " ? "\u00A0" : text[i];
+      s.className = "typed-char" + (instant ? " in" : "");
+      s.textContent = /^\s+$/.test(tok) ? "\u00A0" : tok;
       el.appendChild(s);
-      spans.push(s);
-    }
-    spans.forEach((s, idx) => {
-      setTimeout(() => s.classList.add("in"), delayStart + idx * stepMs);
+      if (!instant) spans.push(s);
     });
+
+    if (!instant) {
+      spans.forEach((s, idx) => {
+        typingTimers.push(setTimeout(() => s.classList.add("in"), delayStart + idx * tokenStep));
+      });
+    }
+  }
+
+  function renderHeroNames(instant) {
+    const dict = I18N[currentLang];
+    clearTypingTimers();
+    if (instant) {
+      typeText(document.getElementById("groomTyped"), dict.groomName, 0, 0, true);
+      typeText(document.getElementById("brideTyped"), dict.brideName, 0, 0, true);
+      return;
+    }
+    typeText(document.getElementById("groomTyped"), dict.groomName, 180, 48, false);
+    typeText(document.getElementById("brideTyped"), dict.brideName, 1080, 48, false);
   }
 
   function startHeroTyping() {
     if (namesTyped) return;
     namesTyped = true;
-    typeText(document.getElementById("groomTyped"), "Vikash Srivastava", 180, 48);
-    typeText(document.getElementById("brideTyped"), "Swatika Agrawal", 1080, 48);
+    renderHeroNames(false);
   }
 
   /* =====================================================================
@@ -962,6 +998,12 @@
       if (dict[k]) el.textContent = dict[k];
     });
     document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+    if (namesTyped) {
+      renderHeroNames(true);
+    } else {
+      document.getElementById("groomTyped").setAttribute("aria-label", dict.groomName);
+      document.getElementById("brideTyped").setAttribute("aria-label", dict.brideName);
+    }
     syncMusicUI();
     renderFestivities();
     renderStory();
